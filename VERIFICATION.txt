@@ -1,0 +1,13 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Correlation.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlation.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlation.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.cellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.jointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.sameTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.strictX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.strictY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlation.mediatorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

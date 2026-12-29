@@ -1,0 +1,32 @@
+{
+  "title": "When can two one-sided mediators agree? Circuit tests for correlation in polytope games",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 and Mathlib v4.36.0, one standalone module, ten axiom checks. Proves abstract moment separation, signed gluing and fiber, finite-record classification and the square witness calculations. The game-to-record reduction, sparsity, complexity, perturbations and extension are paper proofs.",
+  "problemSources": [
+    {
+      "label": "Arunachaleswaran, Collina, Mansour, Mohri, Schneider and Sivan, EC 2025, 130–157",
+      "url": "https://doi.org/10.1145/3736252.3742511"
+    },
+    {
+      "label": "Author PDF, Appendix B, p. 23, unnumbered question between Theorems 24 and 25",
+      "url": "https://cs.nyu.edu/~mohri/pub/pswap.pdf#page=24"
+    },
+    {
+      "label": "Preprint numbering: between Theorems 27 and 28, PDF p. 25",
+      "url": "https://arxiv.org/pdf/2502.20229#page=25"
+    },
+    {
+      "label": "Anagnostides et al., COLT 2026, PMLR 336:195–223",
+      "url": "https://proceedings.mlr.press/v336/anagnostides26a.html"
+    }
+  ],
+  "scope": "[EC 2025, author PDF, Appendix B, p. 23](https://cs.nyu.edu/~mohri/pub/pswap.pdf#page=24). A finite necessary and sufficient test for every two-player polytope game, both for a missing profile and for a missing payoff pair. The existence of gaps is known; the square example reuses the source's two tables with different utilities to obtain strict, full-support and robust separation. The classification uses the utilities and is not a polynomial-time claim or a priority claim."
+}

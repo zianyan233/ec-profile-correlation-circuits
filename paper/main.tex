@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\title{When can two one-sided mediators agree?\\
+\large Circuit tests for correlation in polytope games}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A profile correlated equilibrium lets two players explain the same tensor by different obedient recommendations. Which games require this freedom? We give a finite forbidden-pattern characterization, both for matching the tensor and for matching just the two payoffs. One family of circuits balances best responses; a second prices incompatibility and depends only on the action polytopes. With $p,q$ independent affine dependencies among their respective vertices, each elementary price uses at most $pq+1$ cells. We give a local dimension bound for combining these prices. On two squares a payoff gap persists on an open set of games and profiles, even with strict incentives and full support in the separate explanations. A construction hiding tensor gaps from payoffs distinguishes the two classifications.
+\end{abstract}
+
+\section{Question and answer}
+Arunachaleswaran et al.~\cite{ec}, Appendix B of the author PDF, printed p.~23 (PDF p.~24), ask between Theorems 24 and 25
+\emph{for which polytope games $G$ does a separation exist like that in Theorem 24}.
+We follow the numbering of the PDF hosted by Mohri throughout. The same question is between Theorems 27 and 28 on PDF p.~25 of arXiv:2502.20229. Theorem 24 separates even utility pairs; Theorem 25 gives exact implementation if one side is a simplex. We answer for the whole game, including its utilities. This is not a classification of shapes for which \emph{some} choice of utilities works. The test does not require a proposed equilibrium as input.
+
+Let the two nonempty action polytopes have vertices $x_1,\ldots,x_m$ and $y_1,\ldots,y_n$, assembled as columns of $X,Y$. Utilities $U,V$ are bilinear, extended linearly to tensors. Use the convention of \cite{ec}, Section 2.1 and note 5: the tensor records bi-affine statistics, in particular both marginals. We can keep a constant coordinate on each side and discard redundant coordinates. Thus the matrices have full row ranks $r,s$ and the row of ones lies in each row space. Put $p=m-r,\ q=n-s$. This coordinate choice preserves observed tensors up to an injective linear change. We give a variant for raw tensors below.
+
+A correlated strategy profile is a tensor $z$ in the convex hull of $x_i y_j^\top$. A profile CE (PCE) requires zero profile swap regret on each side. In Section 3.1 of \cite{ec}, after division by any positive horizon, the row player's regret is the minimum of
+\[
+ \sum_k\lambda_k\big(\max_i U(x_i,v_k)-U(u_k,v_k)\big)
+ \quad\text{over}\quad z=\sum_k\lambda_k u_k v_k^\top
+\]
+with arbitrary finite convex decompositions into products of actions. The column player minimizes separately with $V$. A normal-form CE (NFCE) is a single probability table on vertex pairs: given one's own recommended vertex, no switch to another vertex improves conditional expected payoff. Equivalently every recommendation-specific gain weighted by its probability is nonpositive. This includes null events and implies obedience against randomized responses by linearity. Such a table $T$ gives $z=XTY^\top$.
+For a linear report $W$, a \emph{gap} means some PCE has a report $Wz$ unattainable by any NFCE. Take $W$ to be the identity or $(U,V)$, respectively.
+
+\paragraph{Two lists from the game.}
+A positive circuit of an indexed vector list is a minimal nonempty support of a nonnegative nonzero dependence (the weighted sum is zero). Keep its coefficients up to positive scaling. This includes singleton zero vectors. Repeated vectors retain their indices.
+
+\begin{enumerate}
+\item For each $i$ intersect the column action polytope with $U(x_i,v)\ge U(x_h,v)$ for all $h$. For every vertex $v$ of this best-response region make a red atom $x_i v^\top$, marked by $(i,v)$. Symmetrically, for each $y_j$ and vertex $u$ of its best-response region in the row polytope make a blue atom $u y_j^\top$, marked by $(u,j)$. Empty regions contribute nothing. Take positive circuits of \emph{red and negated blue} atoms, using a common flattening. Normalize red mass to one; blue mass is then one by the constant coordinates. Each circuit $e$ has a common tensor $z_e$ and label $b_e=Wz_e$.
+
+Let $M_e$ be the $m\times s$ matrix with row $i$ the red weighted sum of $v^\top$ marked by $i$; let $N_e$ be the $r\times n$ matrix with column $j$ the blue weighted sum of $u$ marked by $j$. Fix any right inverses $X^+,Y^+$. Form the signed table
+\begin{equation}\label{glue}
+ R_e=M_e(Y^+)^\top+X^+N_e-X^+z_e(Y^+)^\top .
+\end{equation}
+\item Take matrices $G,H$ whose columns are bases of $\ker X,\ker Y$. Write their rows as $g_i^\top,h_j^\top$. Use the positive circuits of the $mn$ vectors $g_i h_j^\top$ in $\R^{p\times q}$. A circuit now gives a nonnegative \emph{price table} $D$ of mass one. This list $\D$ is unchanged by changes in utilities. For each first-list record compute
+\[
+ d_e=(\ip{D}{R_e})_{D\in\D},\qquad
+ \ip{D}{R}=\sum_{ij}D_{ij}R_{ij}.
+\]
+\end{enumerate}
+
+\begin{theorem}[Classification]\label{test}
+There is a gap for $W$ if and only if some record $a$ admits a vector $\ell$ and weights $\theta\ge0$ with
+\begin{equation}\label{tilt}
+ \ell\cdot(b_e-b_a)+\theta\cdot d_e<0
+ \qquad\text{for every record } e .
+\end{equation}
+Equivalently, at some vertex $b$ of $\co\{b_e\}$, a single $\theta\ge0$ satisfies $\theta\cdot d_e<0$ for every $e$ with $b_e=b$.
+Each first circuit uses at most $rs+1$ atoms in total, each second circuit at most $pq+1$ cells. At the vertex $b$, let $k$ be the affine dimension of $\{d_e:b_e=b\}$. One may use at most $k+1$ elementary prices there, with combined support at most $pq+k+1$ cells.
+\end{theorem}
+
+The strict tests can be replaced by upper bounds of $-1$ by scaling. Thus the characterization uses cell vertices, null spaces and finite inequalities, not the NFCE polytope. For $p=q=1$, for example, the elementary tests are single cells with $g_i h_j=0$ and pairs of cells of opposite sign, priced inversely to the absolute products. A negative entry of one signed table alone is not a certificate.
+
+\section{Why the lists suffice}
+\begin{lemma}[Balancing]
+The possible triples $(z,M,N)$ of common tensor and separately obedient moments are precisely the convex hull of the first-list triples. Their tensor projection is the PCE set.
+\end{lemma}
+\begin{proof}
+The minimum in the regret formula is attained: take the convex hull of product tensors paired with instantaneous regret, compact by finite-dimensional Carath\'eodory. At zero every positive summand has zero regret. Split a best response into vertices; each used vertex is still optimal. Then split the opponent action into vertices of the corresponding best-response region. This gives red atoms. Conversely they have zero row regret. The same holds in blue.
+
+A red mixture gives a row-obedient probability table $P$ by splitting each $v$ into opponent vertices. Its row moments are $M=PY^\top$. Conversely in a row-obedient table, every positive row has a conditional opponent mean in its best-response region; splitting that mean within the region recovers red weights with the same $M$. This need not recover $P$. Blue weights likewise give $N=XQ$ for a column-obedient table $Q$. Balance is $XM=NY^\top=z$.
+
+A nonnegative dependence contains a minimal one on its support. Subtract a maximal multiple, losing at least one index, and repeat. On a minimal support the null space is one dimensional: otherwise perturb a positive dependence in a nonproportional kernel direction until a first coefficient vanishes, reversing direction if necessary. Thus circuit coefficients are unique up to scale, and support size is bounded by rank plus one. Normalizing each balanced circuit by red mass makes the decomposition convex. All moments are linear in these weights.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{compat}
+For any balanced triple use \eqref{glue} without subscripts. The tables having moments $(M,N)$ are exactly
+\[
+ R+\K,\qquad \K=\{GZH^\top: Z\in\R^{p\times q}\}.
+\]
+They contain an NFCE if and only if $\ip{D}{R}\ge0$ for every $D\in\D$.
+\end{lemma}
+\begin{proof}
+Multiplication gives $RY^\top=M$ and $XR=N$. Differences have columns in $\ker X$ and transposed rows in $\ker Y$, giving exactly $\K$ (factor through $G$ and apply a left inverse). A nonnegative table with these moments has mass one by the constant coordinate. It is obedient on both sides because every weighted deviation gain is linear in the corresponding moment.
+
+A nonnegative table in $R+\K$ exists precisely when $R$ belongs to the sum of the nonnegative orthant and $\K$. This is a closed polyhedral cone, generated by unit cells and both signs of a basis of $\K$. By separation, membership is equivalent to nonnegative pairing with all nonnegative $D$ orthogonal to $\K$. Orthogonality means $G^\top D H=0$, exactly the second dependence system. Circuit subtraction proves the assertion and the $pq+1$ bound. Thus readings do not depend on the right inverses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+Put $S=\{(b_e,d_e)\}$. The PCE reports are the first projection of $\co S$. By the two lemmas the NFCE reports are the first projection \emph{after} intersecting $\co S$ with $d\ge0$. Indeed an NFCE provides both moments from the same table, and conversely nonnegative readings of a mixture allow one to glue its moments. One must mix before checking the inequalities.
+
+For a missing report $b$, strictly separate the compact hull from $\{b\}\times\R_+^{|\D|}$. The functional $(\ell,\theta)$ smaller on the hull has $\theta\ge0$ since it is bounded below on the latter set. Choose a record $a$ maximizing $\ell\cdot b_a$; its value is at least $\ell\cdot b$. This gives \eqref{tilt}. Conversely the inequality extends to the hull and excludes any passing mixture reporting $b_a$.
+
+The NFCE reports form a convex set, so a gap misses some vertex of the PCE report hull. At this label only records with that very label can enter a mixture. Separating their reading hull from the orthant proves the second criterion, including its converse. For payoffs we take vertices \emph{after} mapping to the payoff plane.
+
+For sparsity let $D_*=\sum_D\theta_D D$. Its pairing with every $R_e$ in this label class is strictly negative. Seek a nonnegative table with these same pairings and satisfying $G^\top D H=0$. The rank of these equations is at most $pq+k+1$: on the kernel of the $pq$ equations, the rank of the pairing map is at most $k+1$. Indeed the elementary prices span that kernel since it contains the strictly positive all-ones table (dependency columns sum to zero), and the matrix of their pairings has rows $d_e$. A solution of smallest support has independent supported columns in the equation system by the same perturbation argument, proving the cell bound. Decompose this solution into elementary prices on that support. Their vectors of pairings lie in dimension at most $k+1$; removing linear dependencies while preserving the sum with nonnegative weights leaves at most $k+1$ prices without adding any cell.
+\end{proof}
+
+\section{Consequences and scope}
+
+\paragraph{Local simplex test.}
+Suppose that at every first-list record whose tensor is a vertex of the PCE hull, at least one marginal lies in a simplex face of its action polytope. Then there is no tensor gap, hence no payoff gap. Indeed all explanations at that tensor are supported on the respective minimal marginal faces: a convex combination in a face uses only points of that face. If the row face is a simplex, its vertex columns are linearly independent in the constant-coordinate convention. Hence $XM=z$ uniquely determines the supported rows of $M$, even without requiring obedience. The column-obedient table $Q$ must therefore have those same row moments and is already an NFCE. The other case is symmetric; mix the vertex implementations. This recovers Theorem 25 of \cite{ec} and also allows the simplex side to change with the tensor. 
+
+It is not necessary. On two centered squares $[-1,1]^2$, retain constant coordinates and use opposite payoffs $x\cdot y$ and $-x\cdot y$ in the two free coordinates (rescale as needed). In a red explanation the first payoff is the mean of $\|y\|_1$, in blue it is minus the mean of $\|x\|_1$. Equality forces $y=0$ in every positive red term and $x=0$ in every positive blue term. Both marginals are centered and the cross block is zero. This unique PCE tensor lifts by independent uniform vertices, although neither marginal lies in a simplex face.
+
+\paragraph{A direct moment test.}
+For a report $b$ let $F_b$ be the pairs of separately obedient moments with common tensor and report $b$. Let
+\[
+ J=\{(TY^\top,XT): T\ge0,\ \textstyle\sum T_{ij}=1\}.
+\]
+For nonempty $F_b$, the report is missing precisely when a linear functional on pairs is strictly smaller on $F_b$ than on $J$. Indeed both sets are compact convex, and intersection gives obedience of the realizing table. This formulation, which does not use any circuits, explains why we price a whole family of explanations. Theorem~\ref{test} eliminates the search over reports and isolates the prices that depend only on geometry.
+
+\paragraph{If the tensor discards marginals.}
+Being contained in a proper affine subspace by itself need not supply a constant linear coordinate if that subspace contains zero. Here is how to apply the test even if a raw product rather than a bi-affine statistic is observed. Keep $X,Y$ augmented for moments, and let $L$ delete the extra coordinates from a tensor. In the first circuit list balance $(1,Lz)$ instead of $z$ for each atom, so both masses are one and the report is $W Lz$. A record now has two augmented tensors $z^r=XM$ and $z^b=NY^\top$. In \eqref{glue} use $z^r$, and append to the readings all entries of $z^r-z^b$ and their negatives. In a passing mixture the augmented tensors must coincide, so \eqref{glue} is then correct by linearity. Conversely a joint table makes the appended readings zero. This proves the two separation tests without silently requiring equal marginals. The first support bound uses the rank of the modified atom list plus one; the price sparsity statements above concern the marginal-recording model.
+
+\paragraph{Input size.}
+The lists can be exponential. For rational vertex lists and rational bilinear utilities and report, existence of a gap nevertheless has polynomial-size certificates. Take two probability tables, each obedient on its own side, with equal tensors. These constraints form a bounded rational polytope of polynomial description in the explicit input. A missing report occurs at some vertex of this polytope, else convexity would implement all reports. Give this vertex and a Farkas certificate of infeasibility for a single obedient table matching its report. The latter system also has polynomial description (one inequality per recommended vertex and switch, on each side). Vertex coordinates have polynomial bit length by clearing denominators and the determinant bound. The dual certificate has the same property by normalizing the contradiction to one, splitting free variables and taking a minimum-support solution of the resulting nonnegative equality system. Thus gap existence is in NP and coincidence in coNP in this model. This says nothing comparable for succinct action descriptions or about learning rates.
+
+\section{A strict separation on two squares}
+
+Theorem 24 of \cite{ec} already proves existence. We reuse its two five-cell explanations (Appendix H.18), not its utilities. There, zero coordinates and weak dominance remove entries of a hypothetical joint table. Here a pointwise inequality from two switches bounds an entire payoff half-plane; strict incentives let us perturb the explanations to full support.
+
+\begin{theorem}
+For two squares there is a nonempty open set of bilinear utility pairs and a relatively open, full-dimensional set of tensors on which the PCE payoff pair cannot be attained by an NFCE. The two one-sided tables may both have full support and strict obedience against all distinct vertex switches. Every vertex of either player can be uniquely induced.
+\end{theorem}
+\begin{proof}
+Write the actions as $(a,b),(c,d)\in[0,1]^2$. In unscaled units set
+\[
+\begin{aligned}
+ U&=a(4-9c-d)+b(1-3c+10d)+3c-7d,\\
+ V&=c(3-4b-4a)+d(5b-3)+3a+2b .
+\end{aligned}
+\]
+For the unit-ball and coefficient bounds of \cite{ec}, use $(a,b,1)/2$ and $(c,d,1)/2$ and payoffs $U/256,V/256$. Each coefficient matrix then has entrywise one-norm strictly below one (multiply the displayed coefficients by $4/256$). Work in the original units throughout.
+
+Use the order $A=00,B=01,C=11,D=10$. Consider
+\[
+ P=\tfrac15\begin{pmatrix}1&0&0&1\\0&0&1&0\\1&1&0&0\\0&0&0&0\end{pmatrix},
+ \qquad
+ Q=\tfrac15\begin{pmatrix}0&0&0&1\\0&1&0&1\\0&1&0&0\\1&0&0&0\end{pmatrix}.
+\]
+Both have unscaled moment tensor
+\[
+ E[(a,b,1)^\top(c,d,1)]=
+ \tfrac15\begin{pmatrix}0&1&2\\1&2&3\\2&2&5\end{pmatrix}.
+\]
+Against rows $A,B,C$ in $P$ the column means are $(1/2,0),(1,1),(0,1/2)$ respectively. The two coefficients of $a,b$ have signs $--,-+,++$ respectively. Against columns $A,B,D$ in $Q$ the row means are $(1,0),(1/2,1),(0,1/2)$, giving signs $--,-+,+-$ for $c,d$. All used recommendations are strictly optimal. The common payoff difference $E[U-V]$ is $1/5$.
+
+For an arbitrary vertex pair let $g$ be the gain from changing row $D$ to $C$ only on recommendation $D$, and $h$ the gain from changing column $C$ to $B$ only on $C$. Then
+\[
+ g={\bf1}_{D}(a,b)(1-3c+10d),\qquad
+ h={\bf1}_{C}(c,d)(-3+4b+4a).
+\]
+Pointwise,
+\begin{equation}\label{two}
+ U-V=(a-b)(1-c-d)-4ac-4(1-b)d\ \le\ g+h .
+\end{equation}
+Indeed the first product is at most the sum of the indicators of cells $(D,A),(B,C)$. The first indicator minus $4ac$ is bounded by $g$ (on row $D$ check $c=0,1$); the second minus $4(1-b)d$ is bounded by $h$ (on column $C$ check $b=0,1$). Any NFCE therefore has $E[U-V]\le0$. Neither a tensor restriction nor elimination of dominated actions was used.
+
+This also produces a price in the classification. Put $D_*=g+h-(U-V)$ as a table. The row switch is affine in the column action on each row, and the column switch is affine in the row action on each column. Thus all three terms annihilate $\K$. By \eqref{two}, $D_*$ is nonnegative and so decomposes into elementary prices. In any balanced record,
+$\ip{D_*}{R_e}\le -(U-V)(z_e)$, since the two switch gains integrate against their respective obedient moments even on a signed table. For payoff reports in unscaled units choose $\ell=(1,-1)$ in \eqref{tilt} and take any record with positive difference, which exists by balancing. This certifies the gap without finding the extremal report.
+
+To get full support, take a common auxiliary table formed by mixing equally the following two experiments. Play row $D$ against a distribution on $A,D$ with column mean $(2/5,0)$; play column $C$ against a distribution on $A,B$ with row mean $(0,7/10)$. The first experiment uniquely induces row $D$ and never uses column $C$; the second uniquely induces column $C$ and never uses row $D$. Add a sufficiently small uniform tremble to this auxiliary distribution, preserving both strict comparisons. Mix a sufficiently small positive fraction of the resulting table into both $P$ and $Q$. Their tensors still agree, all prior strict inequalities persist, the missing recommendations are now strict, and the payoff difference remains positive.
+
+For example, the uniform fraction $1/1000$ in the auxiliary distribution and the subsequent mixture fraction $1/100$ work. Direct summation gives minimum cell mass $1/1600000$, minimum probability-weighted obedience slacks $3951/4000000$ and $1993/2000000$ over distinct switches on the respective sides, and payoff difference $15239/80000$.
+
+Finally the linear tensor map on zero-mass tables surjects onto the translation space of the tensor affine hull, by the definition of that hull. Use a linear right inverse to add the same arbitrarily small correction to both tables for every sufficiently small tensor change. Positivity and strict incentives persist jointly under small changes in tensor and utilities. The payoff separation also persists: a perturbation by at most $\delta$ in each vertex payoff makes each old switch gain at most $2\delta$ larger than its new counterpart. By \eqref{two} a new NFCE has new payoff difference at most $6\delta$, while the two explanations retain a difference bounded away from zero. Shrinking the neighborhoods proves the claim.
+\end{proof}
+
+\begin{proposition}[Hiding the payoff gap]
+Any game with a tensor gap can be extended to one with a tensor gap but no payoff gap.
+\end{proposition}
+\begin{proof}
+For each player take the convex hull of its old polytope in one coordinate block and four unit vectors in a new block, padding by zeros. Let a rectangle with lower corner $(l_1,l_2)$ enclose all old payoff pairs. Index both new vertex lists by its four corners. Give corresponding new pairs their corner and every other pair involving a new vertex $(l_1,l_2)$. This is bilinear on the enlarged spaces: use the old constant coordinates to implement the constant cross-block terms. Scaling actions and compensating the forms, then shrinking both payoffs by a common positive factor, enforces the bounds.
+
+The four diagonal pairs are Nash, so NFCE mixtures realize the rectangle and no profile leaves it. Old one-sided explanations remain obedient, since an outside switch gives the lower coordinate. An NFCE lifting the embedded old tensor would have no outside mass by its marginals; restricting to old vertices contradicts the original gap. Thus equality of payoff sets cannot replace equality of tensor sets.
+\end{proof}
+
+\section{Verification and limits}
+The Lean theorem \texttt{mediatorGap} verifies the two-mediator separation criterion for compact convex moment sets and coherent linear observations. It checks \eqref{glue} in commuting projection form (\texttt{glue}, \texttt{fiber}): take the projections to be left multiplication by $X^+X$ and right multiplication by $(Y^+Y)^\top$, applied to $Q$ and $P$ respectively. \par The theorem \texttt{classification} proves the tilted criterion for every finite record set. The file also checks the nine tensor entries, strict switches on used recommendations, payoff difference, \eqref{two} and the resulting joint bound for the square example (using counting masses before division by five). The translation from games to records, circuit and rank arguments, local criterion, complexity, perturbations and extension are paper proofs.
+
+Profile regret minimization itself is a different question: for instance Anagnostides et al.~\cite{response} obtain simultaneous regret guarantees through response-based approachability. A guarantee of two small regrets does not identify a single recommendation table. Our result concerns exact possibility, not how to learn a specified outcome. We make no priority claim for the linear separation tools or for the previously known existence of a gap.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ec}
+E.~R. Arunachaleswaran, N.~Collina, Y.~Mansour, M.~Mohri,
+J.~Schneider, and B.~Sivan.
+Swap regret and correlated equilibria beyond normal-form games.
+\emph{ACM Conference on Economics and Computation}, 130--157, 2025.
+doi:10.1145/3736252.3742511. Full version: arXiv:2502.20229;
+author PDF cs.nyu.edu/\textasciitilde mohri/pub/pswap.pdf, Appendices B and H.18.
+\bibitem{response}
+I.~Anagnostides, G.~Farina, M.~Fishelson, H.~Luo, and J.~Schneider.
+Swap regret minimization through response-based approachability.
+\emph{Conference on Learning Theory}, PMLR 336:195--223, 2026.
+\end{thebibliography}
+\end{document}
+
