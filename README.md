@@ -1,5 +1,7 @@
 # When can two one-sided mediators agree? Circuit tests for correlation in polytope games
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25744472)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [EC 2025, author PDF, Appendix B, p. 23](https://cs.nyu.edu/~mohri/pub/pswap.pdf#page=24). A finite necessary and sufficient test for every two-player polytope game, both for a missing profile and for a missing payoff pair. The existence of gaps is known; the square example reuses the source's two tables with different utilities to obtain strict, full-support and robust separation. The classification uses the utilities and is not a polynomial-time claim or a priority claim.
